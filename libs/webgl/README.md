@@ -60,6 +60,3 @@ libs/webgl/
    ├─ hover-distortion.js
    └─ scroll-transition.js
 ```
-
-`effects/` 直下の `*.js` がライブラリ本体。同名フォルダは移植元のスタンドアロンデモで、
-ライブラリからは参照していないため削除してよい。
