@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scroll Transition — Library Demo</title>
+<script type="module" src="/libs/webgl/index.js"></script>
+<style>
+  :root {
+    --bg: #101014;
+    --ink: #e9e6de;
+    --sub: #9a9aa4;
+    --glass: #9fb8c8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+  .serif { font-family: Didot, "Bodoni 72", "Playfair Display", serif; }
+
+  /* scroll-transition expects each panel to be 100vh */
+  [data-scroll-transition] {
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 8vw 12vh;
+  }
+  /*
+   * ラベルは影ではなく除外ブレンドで背景から浮かせる。
+   * 白文字が背面の像の明暗に応じて反転し、明るい画像の上でも沈まない。
+   */
+  .label {
+    max-width: 34em;
+    color: #fff;
+    mix-blend-mode: exclusion;
+  }
+  .label .no {
+    font-family: Futura, "Avenir Next", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    opacity: 0.6;
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+  .label h2 {
+    font-weight: 400;
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .label p {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    line-height: 1.8;
+    max-width: 30em;
+    opacity: 0.72;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section data-scroll-transition data-image="/img/image-a.png">
+    <div class="label">
+      <span class="no">01 / 04</span>
+      <h2 class="serif">Refraction</h2>
+      <p>Scroll to switch sections — the image behind ripples as if seen through glass, bending toward the next frame like light through a stained window.</p>
+    </div>
+  </section>
+  <section data-scroll-transition data-image="/img/image-b.png">
+    <div class="label">
+      <span class="no">02 / 04</span>
+      <h2 class="serif">Dispersion</h2>
+      <p>Distortion peaks at the middle of the transition, and color fringes run along the edges as each RGB channel refracts by a different amount.</p>
+    </div>
+  </section>
+  <section data-scroll-transition data-image="/img/image-c.png">
+    <div class="label">
+      <span class="no">03 / 04</span>
+      <h2 class="serif">Diffusion</h2>
+      <p>The boundary of the wave undulates as it sweeps across, forming an organic wipe — city lights blooming softly behind cracked glass.</p>
+    </div>
+  </section>
+  <section data-scroll-transition data-image="/img/image-d.png">
+    <div class="label">
+      <span class="no">04 / 04</span>
+      <h2 class="serif">Clarity</h2>
+      <p>When the transition ends the glass falls flat again, and only the still, mist-clear image remains.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

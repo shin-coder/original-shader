@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebGL Effects — Library Demo</title>
+<script type="module" src="/libs/webgl/index.js"></script>
+<style>
+  :root {
+    --bg: #101014;
+    --ink: #e9e6de;
+    --sub: #6e6e78;
+    --glass: #9fb8c8;
+    --hairline: #2a2a31;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+  .serif { font-family: Didot, "Bodoni 72", "Playfair Display", serif; }
+
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8vw;
+  }
+  .eyebrow {
+    color: var(--glass);
+    font-family: Futura, "Avenir Next", sans-serif;
+    letter-spacing: 0.5em;
+    font-size: 10px;
+    margin-bottom: 2.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6.5vw, 4.8rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+  .hero .lead { margin-top: 2.5rem; max-width: 36em; color: var(--sub); }
+  .hero code {
+    color: var(--glass);
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 12px;
+  }
+
+  section.piece {
+    padding: 16vh 8vw;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: end;
+    border-top: 1px solid var(--hairline);
+  }
+  .frame {
+    grid-column: 1 / 9;
+  }
+  .frame img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+  section.piece:nth-of-type(even) .frame { grid-column: 5 / 13; }
+  .caption { grid-column: 9 / 13; padding-bottom: 4px; }
+  section.piece:nth-of-type(even) .caption {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    text-align: right;
+  }
+  .caption .no {
+    color: var(--glass);
+    font-family: Futura, "Avenir Next", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .caption h2 {
+    font-weight: 400;
+    font-size: 1.6rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.75rem;
+  }
+  .caption p { color: var(--sub); font-size: 12.5px; }
+  .caption code {
+    color: var(--glass);
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px;
+  }
+
+  footer {
+    padding: 14vh 8vw 10vh;
+    border-top: 1px solid var(--hairline);
+    color: var(--sub);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  footer a { color: var(--glass); }
+
+  @media (max-width: 720px) {
+    section.piece { display: block; }
+    .caption { margin-top: 2.5rem; text-align: left !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">WEBGL EFFECTS — LIBRARY DEMO</p>
+    <h1 class="serif">One attribute,<br>and the image bends light.</h1>
+    <p class="lead">
+      Add a single attribute to an img tag — like
+      <code>&lt;img src="photo.jpg" data-ripple&gt;</code> — and a WebGL effect is applied.
+      This page demos <code>data-ripple</code> / <code>data-wave</code> /
+      <code>data-hover-distortion</code>; the fullscreen
+      <code>data-scroll-transition</code> lives on a separate page.
+    </p>
+  </header>
+
+  <section class="piece">
+    <figure class="frame">
+      <img src="/img/image-b.png" data-ripple>
+    </figure>
+    <div class="caption">
+      <span class="no">01 — RIPPLE</span>
+      <h2 class="serif">Liquid Current</h2>
+      <p>As it scrolls into view, a ripple spreads outward from the center and carries the image in with it — like ink swirling through water.<br><code>&lt;img … data-ripple&gt;</code></p>
+    </div>
+  </section>
+
+  <section class="piece">
+    <figure class="frame">
+      <img src="/img/image-c.png" data-ripple>
+    </figure>
+    <div class="caption">
+      <span class="no">02 — RIPPLE</span>
+      <h2 class="serif">Night Signals</h2>
+      <p>The picture swells only inside the traveling band, and where the wave has already passed, the quiet bokeh of distant lights remains.</p>
+    </div>
+  </section>
+
+  <section class="piece">
+    <figure class="frame">
+      <img src="/img/image-d.png" data-wave>
+    </figure>
+    <div class="caption">
+      <span class="no">03 — WAVE</span>
+      <h2 class="serif">Morning Haze</h2>
+      <p>It surfaces through a frosted-glass mist, then gradually settles into a clear image.<br><code>&lt;img … data-wave&gt;</code></p>
+    </div>
+  </section>
+
+  <section class="piece">
+    <figure class="frame">
+      <img src="/img/image-a.png" data-wave>
+    </figure>
+    <div class="caption">
+      <span class="no">04 — WAVE</span>
+      <h2 class="serif">Stained Light</h2>
+      <p>A haze built from offset samples burns away as the effect progresses, leaving prismatic light falling through the window.</p>
+    </div>
+  </section>
+
+  <section class="piece">
+    <figure class="frame">
+      <img src="/img/image-b.png" data-hover-distortion>
+    </figure>
+    <div class="caption">
+      <span class="no">05 — HOVER DISTORTION</span>
+      <h2 class="serif">Fluid Touch</h2>
+      <p>Move your cursor across the image and it bends and smears with the speed and direction of your hand, like paint stirred mid-stroke.<br><code>&lt;img … data-hover-distortion&gt;</code></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Images: /img — fullscreen transition demo → <a href="/scroll-transition.html">scroll-transition.html</a></p>
+  </footer>
+</main>
+</body>
+</html>
