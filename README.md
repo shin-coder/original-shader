@@ -1,6 +1,6 @@
-# webgl — 擬似ライブラリ
+# webgl — Simple Library
 
-HTML に属性を付けるだけで WebGL エフェクトを適用する。
+Apply WebGL effects just by adding attributes to HTML.
 
 ```html
 <script type="module" src="/libs/webgl/index.js"></script>
@@ -8,16 +8,16 @@ HTML に属性を付けるだけで WebGL エフェクトを適用する。
 <div><img src="photo.jpg" data-ripple /></div>
 ```
 
-## エフェクト一覧
+## Effect List
 
-| 属性                     | 対象             | 内容                                                       |
-| ------------------------ | ---------------- | ---------------------------------------------------------- |
-| `data-ripple`            | `<img>`          | スクロールで視界に入ると波紋が広がって像が現れる(一度きり) |
-| `data-wave`              | `<img>`          | すりガラスの曇り越しに像が徐々に結ばれる(一度きり)         |
-| `data-hover-distortion`  | `<img>`          | カーソルの速度・方向に応じて像がたわむ(常駐)               |
-| `data-scroll-transition` | `<section>` など | ホイールで波がうねりながら次の画像へ全画面遷移             |
+| Attribute                | Target            | Description                                                          |
+| ------------------------ | ----------------- | --------------------------------------------------------------------- |
+| `data-ripple`            | `<img>`           | A ripple spreads and the image appears when it enters the viewport on scroll (one-time) |
+| `data-wave`              | `<img>`           | The image gradually comes into focus through frosted glass (one-time)  |
+| `data-hover-distortion`  | `<img>`           | The image warps according to the cursor's speed and direction (persistent) |
+| `data-scroll-transition` | `<section>`, etc. | A full-screen transition to the next image with a rippling wave, driven by the mouse wheel |
 
-## 使い方
+## Usage
 
 ### data-ripple / data-wave / data-hover-distortion
 
@@ -27,13 +27,13 @@ HTML に属性を付けるだけで WebGL エフェクトを適用する。
 <img src="photo.jpg" data-hover-distortion />
 ```
 
-- `<img>` のレイアウト(サイズ・位置)はそのまま使われ、描画は固定オーバーレイの
-  キャンバス(`canvas[data-webgl-overlay]`, `z-index: 5`)が担当する。
-  重なり順を変えたい場合は CSS で `canvas[data-webgl-overlay] { z-index: …; }` を上書き。
-- クロスオリジン画像はサーバーが CORS を許可している必要がある
-  (`crossorigin="anonymous"` を img に付けておくとキャッシュの食い違いを防げる)。
-  テクスチャ化に失敗した場合は素の `<img>` 表示にフォールバックする。
-- `prefers-reduced-motion: reduce` ではアニメーションを省略する。
+- The `<img>`'s layout (size and position) is used as-is; rendering is handled by a fixed
+  overlay canvas (`canvas[data-webgl-overlay]`, `z-index: 5`).
+  To change the stacking order, override it in CSS with `canvas[data-webgl-overlay] { z-index: …; }`.
+- Cross-origin images require the server to allow CORS
+  (adding `crossorigin="anonymous"` to the img helps avoid cache mismatches).
+  If texture creation fails, it falls back to displaying the plain `<img>`.
+- Animation is skipped when `prefers-reduced-motion: reduce` is set.
 
 ### data-scroll-transition
 
@@ -42,18 +42,18 @@ HTML に属性を付けるだけで WebGL エフェクトを適用する。
 <section data-scroll-transition data-image="b.jpg">…</section>
 ```
 
-- 各セクションは **高さ 100vh** を想定(波の通過とスクロール位置を同期させるため)。
-- 画像は `data-image` 属性、または省略時はセクション内の `<img>` から取得する。
-- ホイールイベントを乗っ取る全画面演出なので、1ページ占有で使う。
-  他のスクロール系エフェクトとの同居は不向き。
+- Each section is expected to be **100vh tall** (to keep the wave's passage in sync with scroll position).
+- The image is taken from the `data-image` attribute, or from an `<img>` inside the section if omitted.
+- This is a full-screen effect that takes over wheel events, so it's meant to occupy an entire page.
+  It doesn't play well alongside other scroll-based effects.
 
-## 構成
+## Structure
 
 ```
 libs/webgl/
-├─ index.js                  # 属性スキャナ(MutationObserver で動的要素にも対応)
+├─ index.js                  # Attribute scanner (supports dynamic elements via MutationObserver)
 ├─ core/
-│  └─ gl.js                  # 共通ヘルパー(シェーダコンパイル・テクスチャ・オーバーレイ)
+│  └─ gl.js                  # Shared helpers (shader compilation, textures, overlay)
 └─ effects/
    ├─ ripple.js
    ├─ wave.js
